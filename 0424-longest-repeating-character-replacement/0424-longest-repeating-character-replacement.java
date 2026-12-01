@@ -9,7 +9,7 @@ class Solution {
         for (int i = high; i < s.length(); i++) {
             feq[s.charAt(i) - 'A']++;
             max = Math.max(feq[s.charAt(i) - 'A'], max);
-            if ((i - low + 1) - max > k) {
+            while ((i - low + 1) - max > k) {
 
                 feq[s.charAt(low) - 'A']--;
                 low ++;
