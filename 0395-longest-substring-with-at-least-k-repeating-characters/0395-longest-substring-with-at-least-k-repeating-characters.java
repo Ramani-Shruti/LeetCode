@@ -7,30 +7,26 @@ class Solution {
     }
 
     private int helper(String s, int start, int end, int k) {
+
         if (end - start < k) {
             return 0;
         }
-
-        int[] count = new int[26];
+        // frequency count for the currunt substring
+        int[] feq = new int[26];
         for (int i = start; i < end; i++) {
-            count[s.charAt(i) - 'a']++;
+            feq[s.charAt(i) - 'a']++;
         }
-
-        for (int i = start; i < end; i++) {
-
-            if (count[s.charAt(i) - 'a'] < k) {
-                
-                int nextStart = i + 1;
-                while (nextStart < end && count[s.charAt(nextStart) - 'a'] < k) {
-                    nextStart++;
+        for (int i = start; i < end; i++) 
+        {
+            if (feq[s.charAt(i) - 'a'] < k) {
+                int next = i + 1;
+                while (next < end && feq[s.charAt(next) - 'a'] < k) {
+                    next++;
                 }
-                return Math.max(
-                    helper(s, start, i, k),
-                    helper(s, nextStart, end, k)
-                );
+                return Math.max(helper(s, start, i, k), helper(s,next, end, k));
             }
         }
-
         return end - start;
+
     }
 }
