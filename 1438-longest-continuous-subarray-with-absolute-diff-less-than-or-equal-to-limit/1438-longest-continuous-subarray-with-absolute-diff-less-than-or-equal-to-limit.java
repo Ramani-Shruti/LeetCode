@@ -1,49 +1,32 @@
 class Solution {
     public int longestSubarray(int[] nums, int limit) {
+        int max = Integer.MIN_VALUE;
 
-        Deque<Integer> maxDeque = new ArrayDeque<>();
-        Deque<Integer> minDeque = new ArrayDeque<>();
+        int q1[] = new int[nums.length];
+        int[] q2 = new int[nums.length];
 
-        int low = 0;
-        int maxLength = 0;
+        int r1 = 0,r2 = 0;
+        int l1 = 0,l2 = 0;
 
-        for (int right = 0; right < nums.length; right++) {
-
-            // Maintain maximum deque
-            while (!maxDeque.isEmpty() &&
-                   nums[maxDeque.peekLast()] < nums[right]) {
-                maxDeque.pollLast();
+        int j = 0;
+        for(int i = 0;i < nums.length;i++){
+            while(r1 > l1 && nums[i] >= nums[q1[r1-1]]){
+                r1--;
             }
+            q1[r1++] = i;
 
-            maxDeque.offerLast(right);
-
-            // Maintain minimum deque
-            while (!minDeque.isEmpty() &&
-                   nums[minDeque.peekLast()] > nums[right]) {
-                minDeque.pollLast();
+            while(r2 > l2 && nums[i] <= nums[q2[r2-1]]){
+                r2--;
             }
+            q2[r2++] = i;
 
-            minDeque.offerLast(right);
-
-            // Validate window
-            while (nums[maxDeque.peekFirst()] -
-                   nums[minDeque.peekFirst()] > limit) {
-
-                low++;
-
-                // Remove expired indices
-                if (maxDeque.peekFirst() < low) {
-                    maxDeque.pollFirst();
-                }
-
-                if (minDeque.peekFirst() < low) {
-                    minDeque.pollFirst();
-                }
+            while(Math.abs(nums[q1[l1]] - nums[q2[l2]]) > limit){
+                if(q1[l1] == j) l1++;
+                if(q2[l2] == j) l2++;
+                j++;
             }
-
-            maxLength = Math.max(maxLength, right - low + 1);
+            max = Math.max(max,i-j+1);
         }
-
-        return maxLength;
+        return max;
     }
 }
