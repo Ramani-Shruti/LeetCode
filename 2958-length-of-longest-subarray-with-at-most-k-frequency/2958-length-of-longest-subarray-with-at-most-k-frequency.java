@@ -18,27 +18,25 @@
 //     }
 // }
 class Solution {
-    public int maxSubarrayLength(int[] nums, int k) 
-    {
-        int n=nums.length;
-        int left=0,right=0;
-        HashMap<Integer,Integer> map=new HashMap<>();
-        int ans=0;
-        while(right<n)
+    public int maxSubarrayLength(int[] nums, int k) {
+        HashMap<Integer,Integer>map=new HashMap<>();
+        int left=0;
+        int right=1;
+        int ans=1;
+        map.merge(nums[0],1,Integer::sum);
+        while(right<nums.length)
         {
-            map.put(nums[right],map.getOrDefault(nums[right],0)+1);
-            if(map.get(nums[right])>k)
+            if(map.getOrDefault(nums[right],0)<k)
             {
-                ans=(int)Math.max(ans,right-left);
-                while(map.get(nums[right])>k)
-                {
-                    map.put(nums[left],map.get(nums[left])-1);
-                    left++;
-                }
+                map.merge(nums[right],1,Integer::sum);
+                ans=Math.max(right-left+1,ans);
+                right++;
             }
-            right++;
+            else{
+                map.computeIfPresent(nums[left], (q, v) -> v > 1 ? v - 1 : null);
+                left++;
+            }
         }
-        ans=(int)Math.max(ans,right-left);
         return ans;
     }
 }
