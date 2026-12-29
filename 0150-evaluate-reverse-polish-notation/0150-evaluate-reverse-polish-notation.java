@@ -4,33 +4,43 @@ class Solution {
 
         for (int i = 0; i < tokens.length; i++) {
             String c = tokens[i];
-            if (c.equals("+") || c.equals("-") || c.equals("*") || c.equals("/")) {
-                int s = stack.pop();
-                int f = stack.pop();
-                switch (c) {
-                    case "+":
-                        int r = f + s;
-                        stack.push(r);
-                        break;
-                    case "-":
-                        r = f - s;
-                        stack.push(r);
-                        break;
+            // if (c.equals("+") || c.equals("-") || c.equals("*") || c.equals("/")) {
 
-                    case "*":
-                        r = f * s;
-                        stack.push(r);
-                        break;
+            switch (c) {
+                case "+":
+                    int s = stack.pop();
+                    int f = stack.pop();
+                    int r = f + s;
+                    stack.push(r);
+                    break;
+                case "-":
+                    s = stack.pop();
+                    f = stack.pop();
+                    r = f - s;
+                    stack.push(r);
+                    break;
 
-                    case "/":
-                        r = f / s;
-                        stack.push(r);
-                        break;
+                case "*":
+                    s = stack.pop();
+                    f = stack.pop();
+                    r = f * s;
+                    stack.push(r);
+                    break;
 
-                }
-            } else {
-                stack.push(Integer.parseInt(c));
+                case "/":
+                    s = stack.pop();
+                    f = stack.pop();
+                    r = f / s;
+                    stack.push(r);
+                    break;
+                default:
+                    stack.push(Integer.parseInt(c));
+                    break;
+
             }
+            // } else {
+            //     stack.push(Integer.parseInt(c));
+            // }
         }
         return stack.peek();
     }
