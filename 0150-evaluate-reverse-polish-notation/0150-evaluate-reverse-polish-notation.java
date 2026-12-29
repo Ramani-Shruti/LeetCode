@@ -26,8 +26,6 @@ class Solution {
                         r = f / s;
                         stack.push(r);
                         break;
-                  
-
                 }
             } else {
                 stack.push(Integer.parseInt(c));
