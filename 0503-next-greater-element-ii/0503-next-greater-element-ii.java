@@ -9,8 +9,7 @@ class Solution {
             int index = i%n;
             while(!st.isEmpty() && nums[index] > nums[st.peek()])
             {
-                int in = st.pop();
-                ans[in] = nums[index];
+                ans[st.pop()] = nums[index];
             }
             if(i < n)
             {
